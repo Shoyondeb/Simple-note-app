@@ -1,0 +1,29 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Laravel\Prompts\Note;
+
+class DatabaseSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        // User::factory(10)->create();
+
+        User::factory()->create([
+            'id' => 1,
+            'name' => 'Shoyon',
+            'email' => 'shoyondeb18246@gmail.com',
+            'password' => bcrypt('Shoyon18246'),
+        ]);
+        Note::factory(100)->create();
+    }
+}
